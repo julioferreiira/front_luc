@@ -1,0 +1,261 @@
+/* --- 1. Variáveis e Configurações Globais --- */
+:root {
+    --primary-color: #004aad;      /* Azul Profundo (Institucional) */
+    --secondary-color: #009688;    /* Verde Água (Destaque/Ação) */
+    --accent-professor: #f7a049;   /* Laranja para Professor */
+    --background-light: #f4f6f9;   /* Fundo Claro */
+    --surface-white: #ffffff;      /* Superfície Principal */
+    --text-dark: #333333;          /* Texto Principal */
+    --text-muted: #6c757d;         /* Texto Secundário */
+    --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.08); /* Sombra para Profundidade */
+}
+
+/* --- 2. Estilo do Corpo e Container --- */
+body {
+    font-family: 'Open Sans', 'Segoe UI', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: var(--surface-white);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-subtle);
+    width: 100%;
+    max-width: 700px;
+    margin-bottom: 50px;
+    transition: all 0.3s ease;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 3. Estilo de Botões --- */
+button {
+    background: var(--primary-color);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.1s;
+    box-shadow: 0 2px 4px rgba(0, 74, 173, 0.3);
+}
+
+button:hover {
+    background: #005bb5;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Estilo para Botões de Filtro */
+.filter-btn {
+    padding: 8px 15px;
+    background-color: var(--text-muted);
+    font-size: 14px;
+    box-shadow: none;
+}
+
+.filter-btn.active-filter {
+    background-color: var(--secondary-color);
+    box-shadow: 0 2px 4px rgba(0, 150, 136, 0.3);
+}
+
+.filter-btn.active-filter:hover {
+    background-color: var(--secondary-color);
+}
+
+/* --- 4. Formulários e Inputs --- */
+input[type="text"], input[type="password"], textarea, #post-title, select {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    display: block;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, textarea:focus, #post-title:focus, select:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 150, 136, 0.2);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* --- 5. Estilo da Tela de Autenticação --- */
+#auth-screen h2 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.form-group {
+    background-color: #f7f9fb;
+    border: 1px solid #e9e9e9;
+    padding: 25px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.form-group h3 {
+    color: var(--secondary-color);
+    margin-top: 0;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 8px;
+}
+
+a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- 6. Estilo da Tela Principal (Header e Criação) --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+#post-creation, .role-specific {
+    background: linear-gradient(135deg, #eaf4ff, #ffffff);
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    box-shadow: 0 2px 8px rgba(0, 74, 173, 0.1);
+}
+
+#post-creation h2, .role-specific h2 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 22px;
+}
+
+#post-creation button {
+    width: 100%;
+    margin-top: 10px;
+    background: var(--secondary-color);
+}
+
+#post-creation button:hover {
+    background: #00796b;
+}
+
+/* --- 7. Estilo do Feed e Posts --- */
+#feed h2 {
+    font-size: 24px;
+    color: var(--text-dark);
+    margin-bottom: 20px;
+}
+
+.post {
+    border: 1px solid #e0e0e0;
+    /* A borda esquerda é definida dinamicamente no JS */
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background-color: var(--surface-white);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.post:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.post h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.post p {
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.post small {
+    display: block;
+    margin-top: 15px;
+    color: var(--text-muted);
+    font-size: 0.9em;
+    padding-top: 5px;
+    border-top: 1px dashed #eee;
+}
+
+.post-footer {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.post-footer button {
+    background-color: #6c757d;
+    padding: 8px 12px;
+    font-size: 0.9em;
+    box-shadow: none;
+}
+
+.post-footer button:hover {
+    background-color: #5a6268;
+}
+
+/* --- 8. Responsividade Básica --- */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        margin-top: 0;
+        max-width: 100%;
+        border-radius: 0;
+        min-height: 100vh;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+}

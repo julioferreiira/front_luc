@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AcademiaConnect | Rede Acadêmica</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="auth-screen" class="container">
+        <h2>Bem-vindo ao AcademiaConnect</h2>
+
+        <div class="form-group" id="register-form">
+            <h3>Novo Cadastro</h3>
+            <input type="text" id="reg-username" placeholder="Usuário (Email Acadêmico)" required>
+            <input type="password" id="reg-password" placeholder="Senha" required>
+            <select id="reg-role" required>
+                <option value="" disabled selected>Selecione seu Papel</option>
+                <option value="aluno">Aluno</option>
+                <option value="professor">Professor</option>
+            </select>
+            <button onclick="registerUser()">Registrar</button>
+            <p>Já tem conta? <a href="#" onclick="toggleForm(false)">Fazer Login</a></p>
+        </div>
+
+        <div class="form-group hidden" id="login-form">
+            <h3>Login</h3>
+            <input type="text" id="login-username" placeholder="Usuário" required>
+            <input type="password" id="login-password" placeholder="Senha" required>
+            <button onclick="loginUser()">Entrar</button>
+            <p>Não tem conta? <a href="#" onclick="toggleForm(true)">Registrar-se</a></p>
+        </div>
+    </div>
+
+    <div id="main-screen" class="container hidden">
+        <header>
+            <h1>AcademiaConnect</h1>
+            <div style="display:flex; gap: 10px; align-items:center;">
+                 <p style="margin:0;">Logado como: <strong id="user-role-display"></strong></p>
+                 <button onclick="logoutUser()">Sair</button>
+            </div>
+        </header>
+
+        <section id="post-creation">
+            <h2>Criar Nova Publicação</h2>
+            <input type="text" id="post-title" placeholder="Título (Ex: Artigo, Dúvida, Projeto)">
+            <textarea id="post-content" placeholder="O que você está pensando? (Máximo 280 caracteres)" maxlength="280"></textarea>
+            <button onclick="createPost()">Publicar</button>
+        </section>
+
+        <section id="professor-area" class="role-specific hidden">
+            <h2 style="color:var(--secondary-color);">🚀 Área do Professor</h2>
+            <p><strong>Funcionalidades:</strong> Gerenciar turmas, publicar oportunidades de IC e visualizar engajamento.</p>
+            <button id="publish-class-btn" style="background-color: #f7a049;">Publicar Oportunidade (IC/Mentoria)</button>
+        </section>
+
+        <section id="aluno-area" class="role-specific hidden">
+            <h2 style="color:var(--secondary-color);">📚 Minhas Disciplinas</h2>
+            <p><strong>Funcionalidades:</strong> Buscar grupos de estudo, ver agenda de provas e buscar soluções.</p>
+            <button id="enroll-course-btn">Buscar Grupos de Estudo</button>
+        </section>
+
+        <section id="feed">
+            <div id="feed-filters" style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                <strong>Filtrar Feed:</strong>
+                <button class="filter-btn active-filter" onclick="renderPosts('todos')">Todos</button>
+                <button class="filter-btn" onclick="renderPosts('professor')">Professores</button>
+                <button class="filter-btn" onclick="renderPosts('aluno')">Alunos</button>
+            </div>
+            
+            <h2>Feed de Publicações</h2>
+            </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
